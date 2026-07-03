@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asili Fresh Juice — Cold-Pressed, Straight From Nature</title>
+<meta name="description" content="Asili Fresh Juice — cold-pressed, no-sugar-added juices made from fruit grown in Arusha,around Mount Meru and around Mount Kilimanjaro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8EC;
+    --cream-card:#FFFDF7;
+    --espresso:#2A1B12;
+    --espresso-soft:#5B4636;
+    --mango:#FF7A1A;
+    --mango-dark:#E2540A;
+    --hibiscus:#E63950;
+    --leaf:#28502F;
+    --leaf-light:#5C8A54;
+    --papaya:#FFC145;
+    --border:#F0DFC4;
+    --shadow: 0 20px 45px -20px rgba(42,27,18,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--espresso);
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.08;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  ul{list-style:none;margin:0;padding:0;}
+
+  .wrap{max-width:1220px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--leaf);
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--leaf);border-radius:2px;}
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- focus ---------- */
+  a:focus-visible,button:focus-visible{
+    outline:3px solid var(--leaf);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  /* ================= NAV ================= */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 0;
+    transition:padding .35s ease, background .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    padding:12px 0;
+    background:rgba(255,248,236,0.9);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 24px -16px rgba(42,27,18,0.25);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Fraunces',serif;font-weight:700;font-size:20px;
+    color:var(--espresso);
+  }
+  header.scrolled .logo, header.scrolled .nav-links a, header.scrolled .menu-toggle span{color:var(--espresso);}
+  .logo svg{width:34px;height:34px;flex-shrink:0;}
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .nav-links a{
+    font-weight:600;font-size:14.5px;color:var(--espresso);
+    position:relative;padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--mango);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 26px;border-radius:100px;
+    font-weight:700;font-size:14.5px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    min-height:44px;
+  }
+  .btn-primary{
+    background:var(--espresso);color:#fff;
+    box-shadow:0 10px 24px -10px rgba(42,27,18,0.5);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(42,27,18,0.55);}
+  .btn-light{
+    background:#fff;color:var(--espresso);
+  }
+  .btn-light:hover{transform:translateY(-2px);}
+  .btn-outline{
+    background:transparent;color:var(--espresso);border:1.5px solid var(--espresso);
+  }
+  .btn-outline:hover{background:var(--espresso);color:#fff;}
+  .menu-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;}
+  .menu-toggle span{display:block;width:22px;height:2px;background:var(--espresso);position:relative;transition:.2s;}
+  .menu-toggle span::before,.menu-toggle span::after{
+    content:"";position:absolute;left:0;width:22px;height:2px;background:var(--espresso);transition:.25s;
+  }
+  .menu-toggle span::before{top:-7px;}
+  .menu-toggle span::after{top:7px;}
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    padding:150px 0 110px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.16), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(40,80,47,0.35), transparent 55%),
+      linear-gradient(150deg, var(--mango) 0%, var(--mango-dark) 45%, var(--hibiscus) 100%);
+    overflow:hidden;
+    display:flex;align-items:center;
+    color:#fff;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;
+    position:relative;z-index:3;width:100%;
+  }
+  .hero h1{
+    font-size:clamp(40px,6vw,72px);
+    color:#fff;
+    text-shadow:0 4px 30px rgba(0,0,0,0.08);
+  }
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--papaya);}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.18);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:8px 16px;border-radius:100px;
+    font-size:12.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+    margin-bottom:22px;
+    backdrop-filter:blur(6px);
+  }
+  .hero-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--papaya);animation:pulse-dot 1.8s ease-in-out infinite;}
+  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.3);}}
+  .hero p.lead{
+    margin-top:22px;font-size:18px;max-width:460px;color:rgba(255,255,255,0.92);
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+  .hero-stats{display:flex;gap:34px;margin-top:56px;flex-wrap:wrap;}
+  .hero-stats div b{display:block;font-family:'Fraunces',serif;font-size:28px;}
+  .hero-stats div span{font-size:12.5px;opacity:.85;letter-spacing:.03em;}
+
+  /* hero visual */
+  .hero-visual{position:relative;height:520px;}
+  .glass-wrap{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:100%;max-width:400px;
+  }
+  .float-fruit{position:absolute;filter:drop-shadow(0 14px 20px rgba(0,0,0,0.18));animation:bob 6s ease-in-out infinite;}
+  .float-fruit.f1{width:92px;top:0px;left:-10px;animation-delay:0s;}
+  .float-fruit.f2{width:78px;top:40px;right:-20px;animation-delay:1.2s;}
+  .float-fruit.f3{width:70px;bottom:60px;left:-30px;animation-delay:2.1s;}
+  .float-fruit.f4{width:100px;bottom:-10px;right:10px;animation-delay:.6s;}
+  .float-fruit.f5{width:60px;top:200px;left:40%;animation-delay:2.8s;}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-18px) rotate(6deg);}
+  }
+  .blob-bg{position:absolute;inset:0;z-index:1;opacity:.5;}
+  .blob-bg svg{width:100%;height:100%;animation:spin-slow 40s linear infinite;}
+  @keyframes spin-slow{to{transform:rotate(360deg);}}
+
+  .scroll-cue{
+    position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    color:rgba(255,255,255,0.85);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    z-index:3;
+  }
+  .scroll-cue .line{width:1.5px;height:34px;background:rgba(255,255,255,.6);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{
+    content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:#fff;
+    animation:scroll-line 1.8s ease-in-out infinite;
+  }
+  @keyframes scroll-line{0%{top:-100%;}60%{top:100%;}100%{top:100%;}}
+
+  /* ================= REVEAL ================= */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-stagger.in > *{transition-delay:calc(var(--i) * 90ms);}
+
+  /* ================= MARQUEE ================= */
+  .marquee-band{
+    background:var(--espresso);color:var(--cream);
+    padding:16px 0;overflow:hidden;white-space:nowrap;
+  }
+  .marquee-track{display:inline-flex;gap:48px;animation:marquee 26s linear infinite;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .marquee-track span{
+    font-family:'Fraunces',serif;font-style:italic;font-size:17px;
+    display:inline-flex;align-items:center;gap:16px;color:var(--papaya);
+  }
+  .marquee-track span::after{content:"◆";color:var(--mango);font-size:10px;margin-left:16px;}
+
+  /* ================= SECTION GENERIC ================= */
+  section{padding:110px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,4vw,46px);margin-top:14px;}
+  .section-head p{margin-top:16px;font-size:16.5px;color:var(--espresso-soft);}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--cream-card);}
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:70px;align-items:center;}
+  .about-art{position:relative;aspect-ratio:1/1;}
+  .about-art .blob-mask{
+    width:100%;height:100%;
+    background:linear-gradient(135deg,var(--papaya),var(--mango));
+    border-radius:42% 58% 65% 35% / 45% 40% 60% 55%;
+    animation:morph 10s ease-in-out infinite;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  @keyframes morph{
+    0%,100%{border-radius:42% 58% 65% 35% / 45% 40% 60% 55%;}
+    50%{border-radius:60% 40% 35% 65% / 55% 65% 35% 45%;}
+  }
+  .about-art .blob-mask svg{width:58%;}
+  .about-badge{
+    position:absolute;bottom:-18px;left:-18px;background:var(--espresso);color:#fff;
+    padding:18px 22px;border-radius:20px;box-shadow:var(--shadow);
+    font-family:'Fraunces',serif;
+  }
+  .about-badge b{display:block;font-size:26px;color:var(--papaya);}
+  .about-badge span{font-size:12px;color:rgba(255,255,255,.75);}
+  .about-copy p{color:var(--espresso-soft);margin-bottom:18px;font-size:16.5px;}
+  .about-copy p:last-of-type{margin-bottom:0;}
+  .word-swahili{font-family:'Fraunces',serif;font-style:italic;color:var(--mango-dark);font-weight:600;}
+  .about-list{margin-top:28px;display:grid;gap:14px;}
+  .about-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600;font-size:15px;}
+  .about-list li svg{width:22px;height:22px;flex-shrink:0;color:var(--leaf);margin-top:1px;}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--cream);}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .juice-card{
+    background:var(--cream-card);
+    border:1px solid var(--border);
+    border-radius:26px;
+    padding:30px 26px 26px;
+    position:relative;overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+  }
+  .juice-card:hover{transform:translateY(-8px) rotate(-0.4deg);box-shadow:var(--shadow);border-color:transparent;}
+  .juice-card .glow{
+    position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;
+    opacity:.25;filter:blur(10px);transition:transform .5s ease;
+  }
+  .juice-card:hover .glow{transform:scale(1.4);}
+  .juice-icon{
+    width:74px;height:74px;border-radius:20px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;position:relative;z-index:2;
+    transition:transform .35s ease;
+  }
+  .juice-card:hover .juice-icon{transform:rotate(-8deg) scale(1.05);}
+  .juice-icon svg{width:42px;height:42px;}
+  .juice-card h3{font-size:21px;margin-bottom:8px;}
+  .juice-card p{color:var(--espresso-soft);font-size:14.5px;margin-bottom:18px;}
+  .juice-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .juice-tags span{
+    font-size:11px;font-weight:700;letter-spacing:.02em;
+    padding:5px 10px;border-radius:100px;background:var(--border);color:var(--espresso-soft);
+  }
+  .juice-price{display:flex;align-items:center;justify-content:space-between;}
+  .juice-price b{font-family:'Fraunces',serif;font-size:20px;}
+  .price-btn{
+    width:40px;height:40px;border-radius:50%;background:var(--espresso);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:19px;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .price-btn:hover{background:var(--mango);transform:scale(1.1) rotate(90deg);}
+
+  /* card fruit color themes */
+  .c-mango .juice-icon{background:linear-gradient(145deg,#FFDBA6,#FFB25E);color:#7A3B00;}
+  .c-mango .glow{background:var(--mango);}
+  .c-passion .juice-icon{background:linear-gradient(145deg,#FFD1DC,#F17AA0);color:#7A1E3B;}
+  .c-passion .glow{background:var(--hibiscus);}
+  .c-baobab .juice-icon{background:linear-gradient(145deg,#E6D2FF,#B98CF0);color:#4B2075;}
+  .c-baobab .glow{background:#9B5DE5;}
+  .c-water .juice-icon{background:linear-gradient(145deg,#C4F0C2,#7BCB79);color:#1E4A1E;}
+  .c-water .glow{background:var(--leaf-light);}
+  .c-ginger .juice-icon{background:linear-gradient(145deg,#FFE9A8,#FFC145);color:#6B4E00;}
+  .c-ginger .glow{background:var(--papaya);}
+  .c-tamarind .juice-icon{background:linear-gradient(145deg,#E6C79A,#B98453);color:#3E2410;}
+  .c-tamarind .glow{background:#B98453;}
+
+  /* ---------- PROCESS ---------- */
+  .process{background:var(--leaf);color:#fff;}
+  .process .section-head p{color:rgba(255,255,255,.75);}
+  .process .eyebrow{color:var(--papaya);}
+  .process .eyebrow::before{background:var(--papaya);}
+  .process h2{color:#fff;}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .steps::before{
+    content:"";position:absolute;top:26px;left:0;right:0;height:1px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .step{position:relative;z-index:1;padding-right:20px;}
+  .step-num{
+    width:54px;height:54px;border-radius:50%;background:var(--papaya);color:var(--espresso);
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:20px;
+    margin-bottom:22px;
+    box-shadow:0 0 0 6px var(--leaf);
+    transition:transform .3s ease;
+  }
+  .step:hover .step-num{transform:scale(1.1);}
+  .step h4{font-size:19px;margin-bottom:10px;color:#fff;}
+  .step p{font-size:14.5px;color:rgba(255,255,255,.72);}
+
+  /* ---------- STATS / LIQUID ---------- */
+  .stats{background:var(--cream-card);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  .stat-card{
+    background:var(--cream);border:1px solid var(--border);border-radius:22px;
+    padding:30px 24px;text-align:center;position:relative;overflow:hidden;
+  }
+  .liquid{
+    position:absolute;left:0;right:0;bottom:0;height:0%;
+    background:linear-gradient(180deg, rgba(255,122,26,0.16), rgba(255,122,26,0.32));
+    transition:height 1.4s cubic-bezier(.2,.8,.2,1);
+    z-index:0;
+  }
+  .stat-card.in .liquid{height:70%;}
+  .stat-card b, .stat-card span{position:relative;z-index:1;}
+  .stat-card b{
+    display:block;font-family:'Fraunces',serif;font-size:38px;color:var(--mango-dark);
+  }
+  .stat-card span{display:block;margin-top:8px;font-size:13px;font-weight:700;color:var(--espresso-soft);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--cream);}
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .test-card{
+    background:var(--cream-card);border:1px solid var(--border);border-radius:24px;padding:30px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .test-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .stars{display:flex;gap:3px;margin-bottom:16px;color:var(--mango);}
+  .stars svg{width:16px;height:16px;}
+  .test-card p{font-size:15.5px;color:var(--espresso-soft);margin-bottom:20px;}
+  .test-person{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:700;color:#fff;font-size:16px;
+  }
+  .test-person div b{display:block;font-size:14px;}
+  .test-person div span{font-size:12.5px;color:var(--espresso-soft);}
+
+  /* ---------- VISIT / CTA ---------- */
+  .visit{
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255,193,69,0.25), transparent 50%),
+      linear-gradient(160deg, var(--espresso), #1A0F09);
+    color:#fff;
+  }
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .visit .eyebrow{color:var(--papaya);}
+  .visit .eyebrow::before{background:var(--papaya);}
+  .visit h2{color:#fff;font-size:clamp(30px,4vw,44px);margin-top:14px;}
+  .visit p.lead{margin-top:16px;color:rgba(255,255,255,.75);font-size:16.5px;max-width:440px;}
+  .visit-info{margin-top:32px;display:grid;gap:18px;}
+  .visit-info li{display:flex;gap:14px;align-items:flex-start;}
+  .visit-info li svg{width:22px;height:22px;color:var(--papaya);flex-shrink:0;margin-top:2px;}
+  .visit-info li b{display:block;font-size:15px;}
+  .visit-info li span{font-size:14px;color:rgba(255,255,255,.65);}
+  .visit-actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .map-card{
+    background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);
+    border-radius:26px;padding:8px;backdrop-filter:blur(6px);
+  }
+  .map-inner{
+    border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;
+    background:linear-gradient(135deg,#2c1c12,#1a0f09);
+  }
+  .map-inner svg{width:100%;height:100%;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#1A0F09;color:rgba(255,255,255,.6);padding:60px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;}
+  .footer-logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:19px;margin-bottom:14px;}
+  .footer-logo svg{width:30px;height:30px;}
+  footer p.tag{font-size:14px;max-width:260px;}
+  footer h5{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;}
+  footer ul li{margin-bottom:10px;font-size:14.5px;}
+  footer ul li a:hover{color:var(--papaya);}
+  .social-row{display:flex;gap:10px;margin-top:16px;}
+  .social-row a{
+    width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+    display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .social-row a:hover{background:var(--mango);border-color:var(--mango);transform:translateY(-3px);}
+  .social-row svg{width:16px;height:16px;}
+  .newsletter{display:flex;margin-top:6px;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:5px;}
+  .newsletter input{
+    flex:1;background:none;border:none;padding:10px 14px;color:#fff;font-size:14px;min-width:0;
+  }
+  .newsletter input::placeholder{color:rgba(255,255,255,.4);}
+  .newsletter button{
+    background:var(--mango);color:#fff;padding:10px 18px;border-radius:100px;font-weight:700;font-size:13px;
+    transition:background .2s ease;
+  }
+  .newsletter button:hover{background:var(--hibiscus);}
+  .footer-bottom{
+    margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--espresso);color:#fff;padding:14px 22px;border-radius:100px;
+    font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease;
+    z-index:200;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  .toast svg{width:16px;height:16px;color:var(--papaya);}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:360px;order:-1;}
+    .about-grid, .visit-grid{grid-template-columns:1fr;gap:44px;}
+    .menu-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:40px;}
+    .steps::before{display:none;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .test-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);
+      background:var(--cream-card);flex-direction:column;align-items:flex-start;
+      padding:100px 30px 30px;gap:26px;
+      transform:translateX(100%);transition:transform .35s ease;
+      box-shadow:-10px 0 40px rgba(0,0,0,.15);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:17px;color:var(--espresso) !important;}
+    .menu-toggle{display:flex;}
+    header .btn-primary.nav-order{display:none;}
+    .menu-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+    .footer-grid{grid-template-columns:1fr;}
+    .visit-grid{gap:36px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C24 4 10 16 10 27C10 35.28 16.27 42 24 42C31.73 42 38 35.28 38 27C38 16 24 4 24 4Z" fill="currentColor" opacity="0.15"/><path d="M24 4C24 4 10 16 10 27C10 35.28 16.27 42 24 42C31.73 42 38 35.28 38 27C38 16 24 4 24 4Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 42V22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M24 26L18 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Asili Fresh Juice
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+        <li><a href="#" class="btn btn-primary" style="width:100%;justify-content:center;" data-order>Order Now</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary nav-order" data-order>Order Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="blob-bg" aria-hidden="true">
+    <svg viewBox="0 0 800 800"><path fill="#ffffff" opacity="0.06" d="M400,120 C560,120 680,260 680,400 C680,560 560,680 400,680 C240,680 120,560 120,400 C120,240 240,120 400,120 Z"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow"><span class="dot"></span> Cold-pressed in Arusha, daily</span>
+        <h1>Juice with its <em>asili</em> intact.</h1>
+        <p class="lead">No added sugar, no shortcuts — just fruit picked around Mount Meru, pressed the same morning and poured into your glass.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-light">See the Menu</a>
+          <a href="#" class="btn btn-outline" style="border-color:rgba(255,255,255,.6);color:#fff;" data-order>Order on WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>0g</b><span>Added Sugar</span></div>
+          <div><b>14</b><span>Local Farms</span></div>
+          <div><b>6am</b><span>Pressed Daily</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glass-wrap">
+          <svg viewBox="0 0 320 400" width="100%">
+            <defs>
+              <linearGradient id="juiceGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFC145"/>
+                <stop offset="100%" stop-color="#FF7A1A"/>
+              </linearGradient>
+            </defs>
+            <path d="M70 60 L250 60 L232 340 Q160 368 88 340 Z" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.7)" stroke-width="3"/>
+            <clipPath id="glassClip"><path d="M70 60 L250 60 L232 340 Q160 368 88 340 Z"/></clipPath>
+            <g clip-path="url(#glassClip)">
+              <rect x="60" y="150" width="200" height="250" fill="url(#juiceGrad)"/>
+              <path d="M60 150 Q160 130 260 150 L260 400 L60 400 Z" fill="url(#juiceGrad)"/>
+            </g>
+            <path d="M70 60 L250 60 L232 340 Q160 368 88 340 Z" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="3"/>
+          </svg>
+        </div>
+        <svg class="float-fruit f1" viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="34" ry="40" fill="#FF9B3D" transform="rotate(-18 50 55)"/><path d="M40 20 Q50 8 62 16" stroke="#28502F" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <svg class="float-fruit f2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#5C2E7E"/><circle cx="50" cy="50" r="24" fill="#FFC145"/><g stroke="#5C2E7E" stroke-width="2">
+          <line x1="50" y1="50" x2="50" y2="18"/><line x1="50" y1="50" x2="76" y2="34"/><line x1="50" y1="50" x2="76" y2="66"/><line x1="50" y1="50" x2="50" y2="82"/><line x1="50" y1="50" x2="24" y2="66"/><line x1="50" y1="50" x2="24" y2="34"/></g></svg>
+        <svg class="float-fruit f3" viewBox="0 0 100 100"><rect x="20" y="30" width="60" height="55" rx="8" fill="#D9A441"/><path d="M25 34 L75 34 L70 25 L30 25 Z" fill="#3F7A3D"/><path d="M40 12 Q50 -2 60 12" stroke="#3F7A3D" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+        <svg class="float-fruit f4" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#3EA23E"/><circle cx="50" cy="50" r="32" fill="#FDEBD3"/><circle cx="50" cy="50" r="20" fill="#F76C6C"/><circle cx="42" cy="44" r="2.4" fill="#3A1A1A"/><circle cx="58" cy="44" r="2.4" fill="#3A1A1A"/><circle cx="50" cy="58" r="2.4" fill="#3A1A1A"/></svg>
+        <svg class="float-fruit f5" viewBox="0 0 100 100"><path d="M50 12 C70 12 84 30 78 52 C74 68 60 84 50 90 C40 84 26 68 22 52 C16 30 30 12 50 12Z" fill="#E63950"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<span class="line"></span></div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Mango</span><span>Passion Fruit</span><span>Baobab</span><span>Watermelon</span><span>Ginger</span><span>Tamarind</span><span>Pineapple</span>
+    <span>Mango</span><span>Passion Fruit</span><span>Baobab</span><span>Watermelon</span><span>Ginger</span><span>Tamarind</span><span>Pineapple</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT / STORY ============ -->
+<section class="about" id="story">
+  <div class="wrap about-grid">
+    <div class="about-art reveal">
+      <div class="blob-mask">
+        <svg viewBox="0 0 100 100"><path d="M50 12 C70 12 84 30 78 52 C74 68 60 84 50 90 C40 84 26 68 22 52 C16 30 30 12 50 12Z" fill="#fff" opacity="0.9"/></svg>
+      </div>
+      <div class="about-badge">
+        <b>Est. 2026</b>
+        <span>Arusha, Tanzania</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow reveal">Our Story</span>
+      <h2 class="reveal" style="margin-top:14px;">What <span class="word-swahili">asili</span> means to us</h2>
+      <p class="reveal" style="margin-top:20px;">In Swahili, <span class="word-swahili">asili</span> means origin — the natural state of something before anyone interferes with it. That's the whole idea behind this shop: fruit that tastes like where it came from, not like a factory.</p>
+      <p class="reveal">We started with one cart outside Kilombero Market and a single flavour — mango, straight off the tree. Today we work with fourteen family farms around Mount Meru, and every bottle still gets pressed the same day it's picked.</p>
+      <ul class="about-list reveal reveal-stagger">
+        <li style="--i:0"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> No added sugar, ever</li>
+        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Pressed within hours of harvest</li>
+        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Sourced from 14 local family farms</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Menu</span>
+      <h2>Six flavours, one rule: real fruit only.</h2>
+      <p>Every juice is cold-pressed to order in 250ml and 500ml bottles. Ask about our seasonal specials, swapped in whenever a new fruit comes into harvest.</p>
+    </div>
+    <div class="menu-grid reveal reveal-stagger">
+      <article class="juice-card c-mango" style="--i:0">
+        <div class="glow"></div>
+        <div class="juice-icon"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="34" ry="40" fill="currentColor" transform="rotate(-18 50 55)"/></svg></div>
+        <h3>Mango Sunrise</h3>
+        <p>Ripe Kilimanjaro mango with a squeeze of fresh lime.</p>
+        <div class="juice-tags"><span>Vitamin C</span><span>No Sugar</span></div>
+        <div class="juice-price"><b>4,500 TSh</b><button class="price-btn" aria-label="Add Mango Sunrise" data-order>+</button></div>
+      </article>
+      <article class="juice-card c-passion" style="--i:1">
+        <div class="glow"></div>
+        <div class="juice-icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="currentColor"/></svg></div>
+        <h3>Passion Pineapple</h3>
+        <p>Tangy passion fruit blended with sweet local pineapple.</p>
+        <div class="juice-tags"><span>Antioxidants</span><span>Vegan</span></div>
+        <div class="juice-price"><b>5,000 TSh</b><button class="price-btn" aria-label="Add Passion Pineapple" data-order>+</button></div>
+      </article>
+      <article class="juice-card c-baobab" style="--i:2">
+        <div class="glow"></div>
+        <div class="juice-icon"><svg viewBox="0 0 100 100"><rect x="22" y="22" width="56" height="56" rx="16" fill="currentColor"/></svg></div>
+        <h3>Baobab Boost</h3>
+        <p>Tart baobab pulp with banana and a touch of honey.</p>
+        <div class="juice-tags"><span>High Fibre</span><span>Energy</span></div>
+        <div class="juice-price"><b>5,500 TSh</b><button class="price-btn" aria-label="Add Baobab Boost" data-order>+</button></div>
+      </article>
+      <article class="juice-card c-water" style="--i:3">
+        <div class="glow"></div>
+        <div class="juice-icon"><svg viewBox="0 0 100 100"><path d="M50 15 C70 15 84 32 78 53 C74 68 60 82 50 88 C40 82 26 68 22 53 C16 32 30 15 50 15Z" fill="currentColor"/></svg></div>
+        <h3>Watermelon Mint</h3>
+        <p>Chilled watermelon juice with garden mint and lime.</p>
+        <div class="juice-tags"><span>Hydrating</span><span>Low Cal</span></div>
+        <div class="juice-price"><b>4,000 TSh</b><button class="price-btn" aria-label="Add Watermelon Mint" data-order>+</button></div>
+      </article>
+      <article class="juice-card c-ginger" style="--i:4">
+        <div class="glow"></div>
+        <div class="juice-icon"><svg viewBox="0 0 100 100"><path d="M30 60 Q20 40 35 25 Q50 35 45 55 Q60 45 70 60 Q60 78 42 75 Q35 78 30 60Z" fill="currentColor"/></svg></div>
+        <h3>Dragon Ginger</h3>
+        <p>Dragon fruit and pineapple, sharpened with fresh ginger.</p>
+        <div class="juice-tags"><span>Digestive</span><span>Bold</span></div>
+        <div class="juice-price"><b>5,500 TSh</b><button class="price-btn" aria-label="Add Dragon Ginger" data-order>+</button></div>
+      </article>
+      <article class="juice-card c-tamarind" style="--i:5">
+        <div class="glow"></div>
+        <div class="juice-icon"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="36" ry="26" fill="currentColor"/></svg></div>
+        <h3>Tamarind Twist</h3>
+        <p>Sweet-and-sour tamarind with dates and a hint of cinnamon.</p>
+        <div class="juice-tags"><span>Iron Rich</span><span>Classic</span></div>
+        <div class="juice-price"><b>4,500 TSh</b><button class="price-btn" aria-label="Add Tamarind Twist" data-order>+</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It's Made</span>
+      <h2>From branch to bottle, same-day.</h2>
+      <p>We keep the chain short on purpose — fewer hands, less heat, less time, more flavour left in the glass.</p>
+    </div>
+    <div class="steps reveal reveal-stagger">
+      <div class="step" style="--i:0"><div class="step-num">01</div><h4>Harvested at dawn</h4><p>Our farm partners pick only what's ripe that morning, nothing held in storage.</p></div>
+      <div class="step" style="--i:1"><div class="step-num">02</div><h4>Washed &amp; sorted</h4><p>Fruit is rinsed and checked by hand before it ever meets the press.</p></div>
+      <div class="step" style="--i:2"><div class="step-num">03</div><h4>Cold-pressed</h4><p>Slow pressing keeps nutrients intact and skips added water or sugar.</p></div>
+      <div class="step" style="--i:3"><div class="step-num">04</div><h4>Bottled &amp; chilled</h4><p>Sealed within the hour and kept cold until it reaches your hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal reveal-stagger">
+      <div class="stat-card" style="--i:0"><div class="liquid"></div><b data-count="14">0</b><span>Partner Farms</span></div>
+      <div class="stat-card" style="--i:1"><div class="liquid"></div><b data-count="0" data-suffix="g">0</b><span>Added Sugar</span></div>
+      <div class="stat-card" style="--i:2"><div class="liquid"></div><b data-count="6" data-suffix="am">0</b><span>Daily Press Time</span></div>
+      <div class="stat-card" style="--i:3"><div class="liquid"></div><b data-count="1200" data-suffix="+">0</b><span>Bottles Weekly</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow" style="justify-content:center;">Loved Locally</span>
+      <h2>What Arusha is saying</h2>
+    </div>
+    <div class="test-grid reveal reveal-stagger">
+      <div class="test-card" style="--i:0">
+        <div class="stars">★★★★★</div>
+        <p>The mango juice tastes exactly like the fruit itself, nothing watered down. It's become my Saturday routine.</p>
+        <div class="test-person"><div class="avatar" style="background:var(--mango);">N</div><div><b>Neema K.</b><span>Regular customer</span></div></div>
+      </div>
+      <div class="test-card" style="--i:1">
+        <div class="stars">★★★★★</div>
+        <p>I bring the baobab boost to every morning meeting now. My clients keep asking where I get it.</p>
+        <div class="test-person"><div class="avatar" style="background:var(--hibiscus);">J</div><div><b>Juma A.</b><span>Local business owner</span></div></div>
+      </div>
+      <div class="test-card" style="--i:2">
+        <div class="stars">★★★★★</div>
+        <p>Ordering on WhatsApp is so easy, and it always arrives cold. The tamarind twist is unlike anything else in town.</p>
+        <div class="test-person"><div class="avatar" style="background:var(--leaf);">A</div><div><b>Amina S.</b><span>Nearby resident</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="eyebrow reveal">Visit Us</span>
+      <h2 class="reveal">Come press pause, and taste the asili.</h2>
+      <p class="lead reveal">Stop by the shop , or send us a message and we'll have your order ready in twenty minutes with a free delivery.</p>
+      <ul class="visit-info reveal reveal-stagger">
+        <li style="--i:0"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Mianzini, Arusha</b><span></span></div></li>
+        <li style="--i:1"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>6:00 AM – 8:00 PM</b><span>Open every day, including holidays</span></div></li>
+        <li style="--i:2"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.6" opacity="0"/><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h2.1c.7 0 1.3.5 1.5 1.2l.9 3a1.5 1.5 0 0 1-.5 1.6l-1.3 1a12 12 0 0 0 5.9 5.9l1-1.3a1.5 1.5 0 0 1 1.6-.5l3 .9c.7.2 1.2.8 1.2 1.5v2.1a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3 5.6Z" stroke="currentColor" stroke-width="1.8"/></svg><div><b>+255 667 534 411</b><span>Call or message on WhatsApp</span></div></li>
+      </ul>
+      <div class="visit-actions">
+        <a href="#" class="btn btn-primary" style="background:var(--mango);" data-order>Order on WhatsApp</a>
+        <a href="#" class="btn btn-outline" style="border-color:rgba(255,255,255,.3);color:#fff;">Get Directions</a>
+      </div>
+    </div>
+    <div class="map-card reveal">
+      <div class="map-inner">
+        <svg viewBox="0 0 400 300" width="100%" height="100%">
+          <rect width="400" height="300" fill="#241608"/>
+          <g stroke="rgba(255,193,69,0.25)" stroke-width="1">
+            <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"/>
+            <path d="M60 0 V300 M140 0 V300 M220 0 V300 M300 0 V300 M380 0 V300"/>
+          </g>
+          <path d="M0 150 C100 100 180 220 400 140" stroke="#FF7A1A" stroke-width="3" fill="none" opacity="0.7"/>
+          <circle cx="230" cy="150" r="9" fill="#E63950"/>
+          <circle cx="230" cy="150" r="16" fill="none" stroke="#E63950" stroke-width="2" opacity="0.5"><animate attributeName="r" values="14;26;14" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.6;0;0.6" dur="2.4s" repeatCount="indefinite"/></circle>
+          <text x="200" y="185" fill="#FFF8EC" font-family="Manrope, sans-serif" font-size="13" text-anchor="middle" opacity="0.8">Asili Fresh Juice · Sokoine Rd</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4C24 4 10 16 10 27C10 35.28 16.27 42 24 42C31.73 42 38 35.28 38 27C38 16 24 4 24 4Z" fill="var(--papaya)" opacity="0.15"/><path d="M24 4C24 4 10 16 10 27C10 35.28 16.27 42 24 42C31.73 42 38 35.28 38 27C38 16 24 4 24 4Z" stroke="var(--papaya)" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 42V22" stroke="var(--papaya)" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Asili Fresh Juice
+        </div>
+        <p class="tag">Cold-pressed juice made from fruit grown around Mount Meru, poured fresh every day in Arusha.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M14 9h3V6h-3c-2 0-3.5 1.5-3.5 3.5V12H8v3h2.5v6h3v-6H16l.5-3h-3V9.8c0-.5.3-.8.5-.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21l1.4-4.2A8 8 0 1 1 8.2 19.6L3 21Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul><li><a href="#menu">Menu</a></li><li><a href="#story">Our Story</a></li><li><a href="#process">Process</a></li><li><a href="#visit">Visit Us</a></li></ul>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul><li><a href="#" data-order>Order on WhatsApp</a></li><li><a href="#">Wholesale &amp; Events</a></li><li><a href="#">Gift Bottles</a></li><li><a href="#">Careers</a></li></ul>
+      </div>
+      <div>
+        <h5>Stay Fresh</h5>
+        <p style="font-size:13.5px;margin-bottom:14px;">New flavours and seasonal drops, once or twice a month.</p>
+        <form class="newsletter" onsubmit="return false;">
+          <input type="email" placeholder="Your email" aria-label="Email address" required>
+          <button type="submit" id="subscribeBtn">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Asili Fresh Juice, Arusha. All rights reserved.</span>
+      <span>Made with fruit, not filler.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="toastMsg">Added to your order</span></div>
+
+<script>
+(function(){
+  // header shrink
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // mobile menu
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:0.18});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // stat liquid + count up
+  const statCards = document.querySelectorAll('.stat-card');
+  const statIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      const b = e.target.querySelector('b');
+      const target = parseInt(b.dataset.count, 10);
+      const suffix = b.dataset.suffix || '';
+      const dur = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        b.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      statIO.unobserve(e.target);
+    });
+  }, {threshold:0.4});
+  statCards.forEach(c => statIO.observe(c));
+
+  // order toast (demo — no real ordering backend)
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  let toastTimer;
+  document.querySelectorAll('[data-order]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      toastMsg.textContent = "We'll open WhatsApp so you can place your order";
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    });
+  });
+
+  // newsletter demo
+  document.getElementById('subscribeBtn').addEventListener('click', () => {
+    const input = document.querySelector('.newsletter input');
+    if (!input.value) return;
+    toastMsg.textContent = "You're on the list — asante sana!";
+    toast.classList.add('show');
+    input.value = '';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  });
+})();
+</script>
+</body>
+</html>
